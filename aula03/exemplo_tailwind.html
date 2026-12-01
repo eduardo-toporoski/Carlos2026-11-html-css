@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Kit — Tailwind CSS com @apply</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuração da paleta customizada -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#eef6f2',
+              100: '#acffd7',
+              200: '#73ffbb',
+              300: '#39ffa0',
+              400: '#00ff84',
+              500: '#00c666',
+              600: '#008c49',
+              700: '#00532b',
+              800: '#00190d',
+            },
+            secondary: {
+              50: '#f5f4ef',
+              100: '#f7eab4',
+              200: '#f1db81',
+              300: '#ebcd4d',
+              400: '#e6be19',
+              500: '#b29314',
+              600: '#7e680e',
+              700: '#4b3e08',
+              800: '#171303',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Arquivo CSS externo (para projetos com build PostCSS / Vite) -->
+  <link rel="stylesheet" href="components.css" />
+
+  <!-- Suporte imediato ao @apply ao abrir este HTML diretamente no navegador -->
+  <style type="text/tailwindcss">
+    @layer components {
+      /* LAYOUT & ESTRUTURA */
+      .page-shell {
+        @apply min-h-screen bg-secondary-50 text-primary-800 antialiased
+               selection:bg-primary-300 selection:text-primary-800;
+      }
+      .container-main {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+      }
+      .section-block {
+        @apply py-12 border-b border-secondary-200/70 last:border-none;
+      }
+      .section-header {
+        @apply mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4;
+      }
+      .section-title {
+        @apply text-2xl font-bold tracking-tight text-primary-800;
+      }
+      .section-subtitle {
+        @apply mt-1 text-sm text-secondary-700;
+      }
+
+      /* NAVEGAÇÃO, MENUS E ABAS */
+      .navbar {
+        @apply sticky top-0 z-40 w-full bg-primary-800 text-primary-50
+               border-b border-primary-700 shadow-sm;
+      }
+      .navbar-inner {
+        @apply container-main flex h-16 items-center justify-between gap-4;
+      }
+      .nav-brand {
+        @apply flex items-center gap-2.5 text-lg font-bold tracking-tight text-white;
+      }
+      .nav-brand-dot {
+        @apply h-3 w-3 rounded-full bg-primary-400 shadow-[0_0_10px_#00ff84];
+      }
+      .nav-menu {
+        @apply hidden md:flex items-center gap-1;
+      }
+      .nav-link {
+        @apply px-3.5 py-2 rounded-lg text-sm font-medium text-primary-100 transition-colors
+               hover:bg-primary-700 hover:text-white;
+      }
+      .nav-link-active {
+        @apply bg-primary-700 text-primary-300 font-semibold;
+      }
+      .mobile-menu {
+        @apply md:hidden bg-primary-800 border-t border-primary-700 px-4 pt-2 pb-4 space-y-1;
+      }
+      .mobile-nav-link {
+        @apply block px-3 py-2 rounded-lg text-sm font-medium text-primary-100
+               hover:bg-primary-700 hover:text-white;
+      }
+      .dropdown-panel {
+        @apply absolute right-0 mt-2 w-56 rounded-xl bg-white p-1.5 shadow-xl
+               border border-secondary-200 ring-1 ring-primary-800/5 z-50;
+      }
+      .dropdown-item {
+        @apply flex items-center gap-2.5 w-full px-3 py-2 text-sm text-primary-800 rounded-lg
+               transition-colors hover:bg-primary-50 hover:text-primary-700 text-left;
+      }
+      .dropdown-divider {
+        @apply my-1 border-t border-secondary-200;
+      }
+      .tabs-bar {
+        @apply inline-flex flex-wrap gap-1 rounded-xl bg-secondary-100 p-1 border border-secondary-200;
+      }
+      .tab-btn {
+        @apply px-4 py-2 rounded-lg text-sm font-medium text-secondary-700 transition-all
+               hover:text-primary-800 cursor-pointer;
+      }
+      .tab-btn-active {
+        @apply bg-white text-primary-800 font-semibold shadow-sm;
+      }
+      .breadcrumb {
+        @apply flex items-center gap-2 text-xs font-medium text-secondary-700;
+      }
+      .breadcrumb-link {
+        @apply hover:text-primary-700 transition-colors;
+      }
+      .breadcrumb-current {
+        @apply text-primary-800 font-semibold;
+      }
+
+      /* BOTÕES */
+      .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold
+               transition-all duration-150 cursor-pointer
+               focus:outline-none focus:ring-2 focus:ring-offset-2
+               disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98];
+      }
+      .btn-primary {
+        @apply bg-primary-600 text-white shadow-sm
+               hover:bg-primary-700 focus:ring-primary-500;
+      }
+      .btn-vivid {
+        @apply bg-primary-400 text-primary-800 shadow-sm
+               hover:bg-primary-300 focus:ring-primary-400;
+      }
+      .btn-secondary {
+        @apply bg-secondary-400 text-secondary-800 shadow-sm
+               hover:bg-secondary-300 focus:ring-secondary-400;
+      }
+      .btn-dark {
+        @apply bg-primary-800 text-primary-100 shadow-sm
+               hover:bg-primary-700 hover:text-white focus:ring-primary-700;
+      }
+      .btn-outline {
+        @apply border-2 border-primary-600 text-primary-700 bg-transparent
+               hover:bg-primary-50 focus:ring-primary-500;
+      }
+      .btn-ghost {
+        @apply text-primary-700 bg-transparent
+               hover:bg-primary-100/60 focus:ring-primary-400;
+      }
+      .btn-sm {
+        @apply px-3 py-1.5 text-xs rounded-md;
+      }
+      .btn-lg {
+        @apply px-6 py-3 text-base rounded-xl;
+      }
+
+      /* CARDS */
+      .card {
+        @apply bg-white rounded-2xl border border-secondary-200 shadow-sm overflow-hidden
+               transition-all duration-200 flex flex-col;
+      }
+      .card-hover {
+        @apply hover:-translate-y-1 hover:shadow-md hover:border-primary-300;
+      }
+      .card-featured {
+        @apply bg-primary-50/70 border-2 border-primary-500 shadow-md;
+      }
+      .card-dark {
+        @apply bg-primary-800 text-primary-50 border-primary-700 shadow-lg;
+      }
+      .card-header {
+        @apply px-6 pt-6 pb-3 flex items-start justify-between gap-4;
+      }
+      .card-title {
+        @apply text-lg font-bold text-primary-800 leading-snug;
+      }
+      .card-body {
+        @apply px-6 py-4 text-sm text-secondary-700 leading-relaxed flex-1;
+      }
+      .card-footer {
+        @apply px-6 py-4 bg-secondary-50/80 border-t border-secondary-200/70
+               flex items-center justify-between gap-3;
+      }
+      .stat-card {
+        @apply bg-white rounded-2xl border border-secondary-200 p-5 shadow-sm;
+      }
+      .stat-label {
+        @apply text-xs font-semibold uppercase tracking-wider text-secondary-600;
+      }
+      .stat-value {
+        @apply mt-2 text-3xl font-extrabold text-primary-800;
+      }
+      .stat-trend {
+        @apply mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary-700;
+      }
+
+      /* BADGES & TAGS */
+      .badge {
+        @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide;
+      }
+      .badge-primary {
+        @apply bg-primary-100 text-primary-800 border border-primary-300;
+      }
+      .badge-secondary {
+        @apply bg-secondary-100 text-secondary-800 border border-secondary-300;
+      }
+      .badge-solid {
+        @apply bg-primary-700 text-primary-200;
+      }
+      .badge-vivid {
+        @apply bg-primary-400 text-primary-800;
+      }
+
+      /* FORMULÁRIOS & INPUTS */
+      .form-group {
+        @apply flex flex-col gap-1.5;
+      }
+      .form-label {
+        @apply text-sm font-semibold text-primary-800;
+      }
+      .form-hint {
+        @apply text-xs text-secondary-600;
+      }
+      .form-input {
+        @apply w-full rounded-lg border border-secondary-300 bg-white px-3.5 py-2.5 text-sm text-primary-800
+               placeholder:text-secondary-600 transition-colors
+               focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-400/40
+               disabled:bg-secondary-100 disabled:cursor-not-allowed;
+      }
+      .form-select {
+        @apply w-full rounded-lg border border-secondary-300 bg-white px-3.5 py-2.5 text-sm text-primary-800
+               transition-colors focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-400/40;
+      }
+      .form-checkbox {
+        @apply h-4 w-4 rounded border-secondary-400 text-primary-600 accent-primary-600
+               focus:ring-primary-500 focus:ring-offset-0 cursor-pointer;
+      }
+      .form-radio {
+        @apply h-4 w-4 border-secondary-400 text-primary-600 accent-primary-600
+               focus:ring-primary-500 focus:ring-offset-0 cursor-pointer;
+      }
+
+      /* ALERTAS & TABELAS */
+      .alert {
+        @apply flex items-start gap-3 rounded-xl p-4 border text-sm;
+      }
+      .alert-primary {
+        @apply bg-primary-50 border-primary-300 text-primary-800;
+      }
+      .alert-secondary {
+        @apply bg-secondary-100 border-secondary-300 text-secondary-800;
+      }
+      .alert-dark {
+        @apply bg-primary-800 border-primary-700 text-primary-100;
+      }
+      .table-wrapper {
+        @apply overflow-x-auto rounded-2xl border border-secondary-200 bg-white shadow-sm;
+      }
+      .data-table {
+        @apply min-w-full divide-y divide-secondary-200 text-left text-sm;
+      }
+      .data-table thead {
+        @apply bg-secondary-100/70 text-xs font-bold uppercase tracking-wider text-primary-800;
+      }
+      .data-table th {
+        @apply px-6 py-3.5;
+      }
+      .data-table td {
+        @apply px-6 py-4 whitespace-nowrap text-secondary-800;
+      }
+      .data-table tbody tr {
+        @apply border-t border-secondary-200/70 transition-colors hover:bg-primary-50/40;
+      }
+    }
+  </style>
+</head>
+<body class="page-shell">
+
+  <!-- ========================================================================
+       NAVBAR COM DROPDOWN E MENU MOBILE
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="nav-brand">
+        <span class="nav-brand-dot"></span>
+        <span>VerdeOuro UI</span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Navegação Principal">
+        <a href="#navegacao" class="nav-link nav-link-active">Navegação</a>
+        <a href="#botoes" class="nav-link">Botões</a>
+        <a href="#cards" class="nav-link">Cards</a>
+        <a href="#formularios" class="nav-link">Formulários</a>
+        <a href="#dados" class="nav-link">Alertas &amp; Tabela</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Menu Dropdown -->
+        <div class="relative" id="userDropdownWrapper">
+          <button
+            type="button"
+            onclick="toggleDropdown()"
+            class="btn btn-dark btn-sm border border-primary-700"
+          >
+            <span>Conta</span>
+            <svg class="h-4 w-4 text-primary-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="userDropdown" class="dropdown-panel hidden">
+            <button type="button" class="dropdown-item">Meu Perfil</button>
+            <button type="button" class="dropdown-item">Configurações de Tema</button>
+            <button type="button" class="dropdown-item">Tokens de Cor</button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item text-secondary-700 font-semibold">Sair</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-vivid btn-sm hidden sm:inline-flex">
+          Novo Projeto
+        </button>
+
+        <!-- Botão Menu Mobile -->
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2 rounded-lg text-primary-100 hover:bg-primary-700"
+          aria-label="Abrir menu"
+        >
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="mobile-menu hidden">
+      <a href="#navegacao" class="mobile-nav-link">Navegação</a>
+      <a href="#botoes" class="mobile-nav-link">Botões</a>
+      <a href="#cards" class="mobile-nav-link">Cards</a>
+      <a href="#formularios" class="mobile-nav-link">Formulários</a>
+      <a href="#dados" class="mobile-nav-link">Alertas &amp; Tabela</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO / CABEÇALHO DA PÁGINA
+       ======================================================================== -->
+  <section class="bg-primary-800 text-primary-50 py-14 border-b border-primary-700">
+    <div class="container-main">
+      <span class="badge badge-vivid mb-4">Tailwind CSS + @apply</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white max-w-2xl">
+        Componentes Semânticos com Paleta Primary &amp; Secondary
+      </h1>
+      <p class="mt-3 text-base text-primary-100 max-w-2xl leading-relaxed">
+        HTML limpo e legível utilizando classes reutilizáveis criadas com <code class="text-primary-300 font-mono">@apply</code> sobre a escala de verdes e dourados configurada no Tailwind.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="#cards" class="btn btn-vivid">Explorar Componentes</a>
+        <a href="#formularios" class="btn btn-secondary">Ver Formulários</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CONTEÚDO PRINCIPAL
+       ======================================================================== -->
+  <main class="container-main">
+
+    <!-- 1. NAVEGAÇÃO SECUNDÁRIA (BREADCRUMB & ABAS) -->
+    <section id="navegacao" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Navegação &amp; Abas</h2>
+          <p class="section-subtitle">Trilhas de navegação (breadcrumbs) e seletor de abas interativo.</p>
+        </div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="#" class="breadcrumb-link">Início</a>
+          <span>/</span>
+          <a href="#" class="breadcrumb-link">Design System</a>
+          <span>/</span>
+          <span class="breadcrumb-current">Componentes</span>
+        </nav>
+      </div>
+
+      <div class="space-y-4">
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn tab-btn-active" onclick="selectTab(this, 'tab-geral')">Visão Geral</button>
+          <button type="button" class="tab-btn" onclick="selectTab(this, 'tab-tokens')">Tokens de Cor</button>
+          <button type="button" class="tab-btn" onclick="selectTab(this, 'tab-codigo')">Boas Práticas</button>
+        </div>
+
+        <div id="tab-geral" class="card p-6 tab-panel">
+          <h3 class="card-title">Estrutura limpa e modular</h3>
+          <p class="mt-2 text-sm text-secondary-700">
+            Em vez de repetir dezenas de utilitários em cada tag HTML, classes como <code class="font-mono text-primary-700">.card</code>, <code class="font-mono text-primary-700">.btn-primary</code> e <code class="font-mono text-primary-700">.form-input</code> encapsulam os estilos de forma consistente.
+          </p>
+        </div>
+
+        <div id="tab-tokens" class="card p-6 tab-panel hidden">
+          <h3 class="card-title">Escala Cromática</h3>
+          <p class="mt-2 text-sm text-secondary-700">
+            A família <strong class="text-primary-700">primary</strong> vai do verde-menta suave (<code class="font-mono">#eef6f2</code>) ao verde-floresta profundo (<code class="font-mono">#00190d</code>), equilibrada pelos tons quentes da família <strong class="text-secondary-700">secondary</strong>.
+          </p>
+        </div>
+
+        <div id="tab-codigo" class="card p-6 tab-panel hidden">
+          <h3 class="card-title">Sobrescrita pontual</h3>
+          <p class="mt-2 text-sm text-secondary-700">
+            Como todas as classes estão dentro de <code class="font-mono text-primary-700">@layer components</code>, você ainda pode combinar utilitários do Tailwind diretamente no elemento (ex.: <code class="font-mono">btn btn-primary w-full</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BOTÕES & BADGES -->
+    <section id="botoes" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Botões &amp; Badges</h2>
+          <p class="section-subtitle">Variações de cor, hierarquia visual, tamanhos e etiquetas de status.</p>
+        </div>
+      </div>
+
+      <div class="card p-6 space-y-6">
+        <!-- Variantes -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-secondary-600 mb-3">Variantes de Botão</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" class="btn btn-primary">Primary</button>
+            <button type="button" class="btn btn-vivid">Vivid Neon</button>
+            <button type="button" class="btn btn-secondary">Secondary</button>
+            <button type="button" class="btn btn-dark">Dark</button>
+            <button type="button" class="btn btn-outline">Outline</button>
+            <button type="button" class="btn btn-ghost">Ghost</button>
+            <button type="button" class="btn btn-primary" disabled>Desabilitado</button>
+          </div>
+        </div>
+
+        <!-- Tamanhos -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-secondary-600 mb-3">Tamanhos</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" class="btn btn-primary btn-sm">Pequeno (btn-sm)</button>
+            <button type="button" class="btn btn-primary">Padrão (btn)</button>
+            <button type="button" class="btn btn-primary btn-lg">Grande (btn-lg)</button>
+          </div>
+        </div>
+
+        <!-- Badges -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-secondary-600 mb-3">Badges &amp; Tags</p>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="badge badge-primary">Ativo</span>
+            <span class="badge badge-secondary">Pendente</span>
+            <span class="badge badge-solid">Versão 2.0</span>
+            <span class="badge badge-vivid">Destaque</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CARDS & MÉTRICAS -->
+    <section id="cards" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Cards &amp; Indicadores</h2>
+          <p class="section-subtitle">Composição de cards padrão, destacado, escuro e cartões de métricas.</p>
+        </div>
+      </div>
+
+      <!-- Métricas -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+        <div class="stat-card">
+          <span class="stat-label">Receita Mensal</span>
+          <div class="stat-value">R$ 84.290</div>
+          <span class="stat-trend">+14,2% vs. mês anterior</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Usuários Ativos</span>
+          <div class="stat-value">12.480</div>
+          <span class="stat-trend">+8,6% esta semana</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Taxa de Conversão</span>
+          <div class="stat-value">4,75%</div>
+          <span class="mt-2 inline-block text-xs font-semibold text-secondary-700">Meta: 4,50%</span>
+        </div>
+      </div>
+
+      <!-- Grid de Planos / Conteúdo -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card Padrão -->
+        <article class="card card-hover">
+          <div class="card-header">
+            <h3 class="card-title">Plano Inicial</h3>
+            <span class="badge badge-secondary">Básico</span>
+          </div>
+          <div class="card-body">
+            Ideal para equipes pequenas que estão começando a organizar projetos e fluxos internos com simplicidade.
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-outline w-full">Selecionar</button>
+          </div>
+        </article>
+
+        <!-- Card Destacado -->
+        <article class="card card-featured card-hover">
+          <div class="card-header">
+            <h3 class="card-title">Plano Profissional</h3>
+            <span class="badge badge-primary">Mais Popular</span>
+          </div>
+          <div class="card-body">
+            Inclui automações avançadas, relatórios em tempo real, permissões granulares e suporte prioritário.
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-primary w-full">Assinar Agora</button>
+          </div>
+        </article>
+
+        <!-- Card Escuro -->
+        <article class="card card-dark card-hover">
+          <div class="card-header">
+            <h3 class="card-title text-white">Enterprise</h3>
+            <span class="badge badge-solid">Customizado</span>
+          </div>
+          <div class="card-body text-primary-100">
+            Infraestrutura dedicada, SLA garantido em contrato e integração completa via API REST e Webhooks.
+          </div>
+          <div class="card-footer bg-primary-800 border-primary-700">
+            <button type="button" class="btn btn-secondary w-full">Falar com Vendas</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. FORMULÁRIOS -->
+    <section id="formularios" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Formulários</h2>
+          <p class="section-subtitle">Campos de texto, seleção, checkboxes e botões de rádio estilizados.</p>
+        </div>
+      </div>
+
+      <form class="card p-6 sm:p-8 max-w-3xl space-y-5" onsubmit="event.preventDefault(); showFeedback();">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="form-group">
+            <label class="form-label" for="nome">Nome completo</label>
+            <input id="nome" type="text" class="form-input" placeholder="Ex.: Ana Souza" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">E-mail corporativo</label>
+            <input id="email" type="email" class="form-input" placeholder="ana@empresa.com.br" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="departamento">Departamento</label>
+          <select id="departamento" class="form-select">
+            <option>Design &amp; Produto</option>
+            <option>Engenharia de Software</option>
+            <option>Marketing &amp; Crescimento</option>
+            <option>Operações</option>
+          </select>
+          <span class="form-hint">Selecione a área responsável pelo projeto.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="mensagem">Observações</label>
+          <textarea id="mensagem" rows="3" class="form-input" placeholder="Descreva os requisitos principais..."></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <label class="inline-flex items-center gap-2 text-sm text-secondary-800 cursor-pointer">
+            <input type="checkbox" class="form-checkbox" checked />
+            <span>Receber resumo semanal por e-mail</span>
+          </label>
+
+          <div class="flex items-center gap-4 text-sm text-secondary-800">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="radio" name="prioridade" class="form-radio" checked />
+              <span>Normal</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="radio" name="prioridade" class="form-radio" />
+              <span>Urgente</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center gap-3">
+          <button type="submit" class="btn btn-primary">Salvar Cadastro</button>
+          <button type="reset" class="btn btn-ghost">Limpar</button>
+        </div>
+
+        <div id="formFeedback" class="alert alert-primary hidden">
+          <div>
+            <strong class="font-semibold block">Dados enviados com sucesso!</strong>
+            Este formulário utiliza apenas classes semânticas definidas com <code class="font-mono">@apply</code>.
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- 5. ALERTAS & TABELA -->
+    <section id="dados" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Alertas &amp; Tabela de Dados</h2>
+          <p class="section-subtitle">Banners informativos e listagem tabular responsiva.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div class="alert alert-primary">
+          <div>
+            <strong class="font-semibold block">Sincronização concluída</strong>
+            Todos os tokens foram aplicados ao tema.
+          </div>
+        </div>
+        <div class="alert alert-secondary">
+          <div>
+            <strong class="font-semibold block">Aviso programado</strong>
+            Manutenção preventiva hoje às 22h.
+          </div>
+        </div>
+        <div class="alert alert-dark">
+          <div>
+            <strong class="font-semibold text-primary-300 block">Ambiente de Produção</strong>
+            Monitoramento ativo em tempo real.
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Projeto</th>
+              <th>Responsável</th>
+              <th>Status</th>
+              <th>Atualização</th>
+              <th class="text-right">Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold text-primary-800">Portal Institucional</td>
+              <td>Mariana Costa</td>
+              <td><span class="badge badge-primary">Publicado</span></td>
+              <td>Há 2 horas</td>
+              <td class="text-right"><button type="button" class="btn btn-ghost btn-sm">Detalhes</button></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-primary-800">Dashboard Financeiro</td>
+              <td>Lucas Almeida</td>
+              <td><span class="badge badge-secondary">Em Revisão</span></td>
+              <td>Ontem</td>
+              <td class="text-right"><button type="button" class="btn btn-ghost btn-sm">Detalhes</button></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-primary-800">App Mobile v3</td>
+              <td>Beatriz Lima</td>
+              <td><span class="badge badge-solid">Homologação</span></td>
+              <td>18 Nov 2026</td>
+              <td class="text-right"><button type="button" class="btn btn-ghost btn-sm">Detalhes</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       RODAPÉ
+       ======================================================================== -->
+  <footer class="bg-primary-800 text-primary-100 border-t border-primary-700 py-8 mt-12">
+    <div class="container-main flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2">
+        <span class="nav-brand-dot"></span>
+        <span class="font-semibold text-white">VerdeOuro UI</span>
+      </div>
+      <p class="text-primary-200/80 text-xs">
+        Exemplo completo utilizando Tailwind CSS e classes personalizadas com @apply.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts simples de interação -->
+  <script>
+    function toggleDropdown() {
+      document.getElementById('userDropdown').classList.toggle('hidden');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function selectTab(btn, panelId) {
+      document.querySelectorAll('.tab-btn').forEach((el) => el.classList.remove('tab-btn-active'));
+      btn.classList.add('tab-btn-active');
+
+      document.querySelectorAll('.tab-panel').forEach((panel) => panel.classList.add('hidden'));
+      document.getElementById(panelId).classList.remove('hidden');
+    }
+
+    function showFeedback() {
+      document.getElementById('formFeedback').classList.remove('hidden');
+    }
+
+    document.addEventListener('click', (event) => {
+      const wrapper = document.getElementById('userDropdownWrapper');
+      if (wrapper && !wrapper.contains(event.target)) {
+        document.getElementById('userDropdown').classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

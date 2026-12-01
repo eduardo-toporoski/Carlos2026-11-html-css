@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VerdeOuuro UI Kit & Design System</title>
+  
+  <!-- Fonte Inter Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Configuração do Tailwind com a Paleta Solicitada -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: { 
+            'flavio': {
+              '50': '#eef6f2',
+              '100': '#acffd7',
+              '200': '#73ffbb',
+              '300': '#39ffa0',
+              '400': '#00ff84',
+              '500': '#00c666',
+              '600': '#008c49',
+              '700': '#00532b',
+              '800': '#00190d',
+            },
+            'carluxo': {
+              '50': '#f5f4ef',
+              '100': '#f7eab4',
+              '200': '#f1db81',
+              '300': '#ebcd4d',
+              '400': '#e6be19',
+              '500': '#b29314',
+              '600': '#7e680e',
+              '700': '#4b3e08',
+              '800': '#171303',
+            },
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-carluxo-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col pb-20 selection:bg-flavio-400 selection:text-flavio-800">
+
+  <!-- ========================================== -->
+  <!-- TOAST DE NOTIFICAÇÃO (FLUTUANTE GLOBAL)    -->
+  <!-- ========================================== -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================== -->
+  <!-- 1. HERO & PALETA DE CORES INTERATIVA       -->
+  <!-- ========================================== -->
+  <header class="bg-flavio-800 text-white pt-12 pb-16 px-4 sm:px-6 lg:px-8 border-b-4 border-flavio-400 relative overflow-hidden shadow-2xl">
+    <!-- Padrão Decorativo de Fundo -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#00ff84_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-flavio-500/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-carluxo-400/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-flavio-700/80 border border-flavio-500/30 text-flavio-300 text-xs font-semibold uppercase tracking-wider mb-4">
+            <span class="w-2 h-2 rounded-full bg-flavio-400 animate-pulse"></span>
+            Design System & UI Kit v1.0
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
+            VerdeOuuro <span class="text-flavio-400">Design System</span>
+          </h1>
+          <p class="mt-2 text-slate-300 text-base sm:text-lg max-w-2xl font-normal">
+            Catálogo interativo de componentes responsivos construídos com a paleta exclusiva de esmeraldas e dourados no Tailwind CSS.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#color-palette" class="px-4 py-2.5 rounded-xl bg-flavio-400 text-flavio-800 font-bold text-sm hover:bg-flavio-300 transition-all duration-200 shadow-lg shadow-flavio-400/20 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+            Paleta de Cores
+          </a>
+          <a href="#components" class="px-4 py-2.5 rounded-xl bg-flavio-700/80 text-flavio-100 font-medium text-sm hover:bg-flavio-600 border border-flavio-500/30 transition-all duration-200 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            Explorar UI Kit
+          </a>
+        </div>
+      </div>
+
+      <!-- PALETA DE CORES INTERATIVA (SWATCHES CLICÁVEIS) -->
+      <section id="color-palette" class="bg-flavio-800/90 rounded-2xl p-6 border border-flavio-700/60 backdrop-blur-md">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-bold tracking-wider text-flavio-300 uppercase flex items-center gap-2">
+            <svg class="w-4 h-4 text-flavio-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            Amostras de Cores (Clique em qualquer tom para copiar o HEX)
+          </h2>
+          <span class="text-xs text-slate-400 hidden sm:inline">Paleta Customizada Tailwind</span>
+        </div>
+
+        <!-- Grupo Primário (Verde) -->
+        <div class="mb-5">
+          <span class="text-xs font-semibold text-flavio-200 block mb-2">flavio (Esmeralda Neón & Profundo)</span>
+          <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2">
+            <!-- 50 -->
+            <button onclick="copyToClipboard('#eef6f2', 'flavio 50')" class="group p-2.5 rounded-xl bg-flavio-50 text-flavio-800 hover:scale-105 transition-all text-left shadow border border-flavio-200">
+              <span class="block text-xs font-bold">50</span>
+              <span class="block text-[10px] font-mono opacity-80 uppercase">#eef6f2</span>
+            </button>
+            <!-- 100 -->
+            <button onclick="copyToClipboard('#acffd7', 'flavio 100')" class="group p-2.5 rounded-xl bg-flavio-100 text-flavio-800 hover:scale-105 transition-all text-left shadow">
+              <span class="block text-xs font-bold">100</span>
+              <span class="block text-[10px] font-mono opacity-80 uppercase">#acffd7</span>
+            </button>
+            <!-- 200 -->
+            <button onclick="copyToClipboard('#73ffbb', 'flavio 200')" class="group p-2.5 rounded-xl bg-flavio-200 text-flavio-800 hover:scale-105 transition-all text-left shadow">
+              <span class="block text-xs font-bold">200</span>
+              <span class="block text-[10px] font-mono opacity-80 uppercase">#73ffbb</span>
+            </button>
+            <!-- 300 -->
+            <button onclick="copyToClipboard('#39ffa0', 'flavio 300')" class="group p-2.5 rounded-xl bg-flavio-300 text-flavio-800 hover:scale-105 transition-all text-left shadow">
+              <span class="block text-xs font-bold">300</span>
+              <span class="block text-[10px] font-mono opacity-80 uppercase">#39ffa0</span>
+            </button>
+            <!-- 400 -->
+            <button onclick="copyToClipboard('#00ff84', 'flavio 400')" class="group p-2.5 rounded-xl bg-flavio-400 text-flavio-800 hover:scale-105 transition-all text-left shadow ring-2 ring-flavio-300">
+              <span class="block text-xs font-bold">400</span>
+              <span class="block text-[10px] font-mono opacity-90 uppercase font-semibold">#00ff84</span>
+            </button>
+            <!-- 500 -->
+            <button onclick="copyToClipboard('#00c666', 'flavio 500')" class="group p-2.5 rounded-xl bg-flavio-500 text-flavio-800 font-medium hover:scale-105 transition-all text-left shadow">
+              <span class="block text-xs font-bold">500</span>
+              <span class="block text-[10px] font-mono opacity-90 uppercase">#00c666</span>
+            </button>
+            <!-- 600 -->
+            <button onclick="copyToClipboard('#008c49', 'flavio 600')" class="group p-2.5 rounded-xl bg-flavio-600 text-white hover:scale-105 transition-all text-left shadow">
+              <span class="block text-xs font-bold">600</span>
+              <span class="block text-[10px] font-mono opacity-80 uppercase">#008c49</span>
+            </button>
+            <!-- 700 -->
+            <button onclick="copyToClipboard('#00532b', 'flavio 700')" class="group p-2.5 rounded-xl bg-flavio-700 text-flavio-100 hover:scale-105 transition-all text-left shadow">
+              <span class="block text-xs font-bold">700</span>
+              <span class="block text-[10px] font-mono opacity-80 uppercase">#00532b</span>
+            </button>
+            <!-- 800 -->
+            <button onclick="copyToClipboard('#00190d', 'flavio 800')" class="group p-2.5 rounded-xl bg-flavio-800 text-flavio-300 border border-flavio-700 hover:scale-105 transition-all text-left shadow">
+              <span class="block text-xs font-bold">800</span>
+              <span class="block text-[10px] font-mono opacity-80 uppercase">#00190d</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grupo Secundário (Dourado/Warm Amber) -->
+        <div>
+          <span class="text-xs font-semibold text-carluxo-200 block mb-2">carluxo (Dourado & Âmbar)</span>
+          <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2">
+            <!-- 50 -->
+            <button onclick="copyToClipboard('#f5f4ef', 'carluxo 50')" class="group p-2.5 rounded-xl bg-carluxo-50 text-carluxo-800 hover:scale-105 transition-all text-left shadow border border-carluxo-200">
+              <span class="block text-xs font-bold">50</span>
+              <span class="block text-[10px] font-mono opacity-80 uppercase">#f5f4ef</span>
+            </button>
+            <!-- 100 -->
+            <button onclick="copyToClipboard('#f7eab4', 'carluxo 100')" class="group p-2.5 rounded-xl bg-carluxo-100 text-carluxo-800 hover:scale-105 transition-all text-left shadow">
+              <span class="block text-xs font-bold">100</span>
+              <span class="block text-[10px] font-mono opacity-80 uppercase">#f7eab4</span>
+            </button>
+            <!-- 200 -->
+            <button onclick="copyToClipboard('#f1db81', 'carluxo 200')" class="group p-2.5 rounded-xl bg-carluxo-200 text-carluxo-800 hover:scale-105 transition-all text-left shadow">
+              <span class="block text-xs font-bold">200</span>
+              <span class="block text-[10px] font-mono opacity-80 uppercase">#f1db81</span>
+            </button>
+            <!-- 300 -->
+            <button onclick="copyToClipboard('#ebcd4d', 'carluxo 300')" class="group p-2.5 rounded-xl bg-carluxo-300 text-carluxo-800 hover:scale-105 transition-all text-left shadow">
+              <span class="block text-xs font-bold">300</span>
+              <span class="block text-[10px] font-mono opacity-80 uppercase">#ebcd4d</span>
+            </button>
+            <!-- 400 -->
+            <button onclick="copyToClipboard('#e6be19', 'carluxo 400')" class="group p-2.5 rounded-xl bg-carluxo-400 text-carluxo-800 font-bold hover:scale-105 transition-all text-left shadow ring-2 ring-carluxo-300">
+              <span class="block text-xs font-bold">400</span>
+              <span class="block text-[10px] font-mono uppercase font-semibold">#e6be19</span>
+            </button>
+            <!-- 500 -->
+            <button onclick="copyToClipboard('#b29314', 'carluxo 500')" class="group p-2.5 rounded-xl bg-carluxo-500 text-white hover:scale-105 transition-all text-left shadow">
+              <span class="block text-xs font-bold">500</span>
+              <span class="block text-[10px] font-mono opacity-90 uppercase">#b29314</span>
+            </button>
+            <!-- 600 -->
+            <button onclick="copyToClipboard('#7e680e', 'carluxo 600')" class="group p-2.5 rounded-xl bg-carluxo-600 text-carluxo-100 hover:scale-105 transition-all text-left shadow">
+              <span class="block text-xs font-bold">600</span>
+              <span class="block text-[10px] font-mono opacity-80 uppercase">#7e680e</span>
+            </button>
+            <!-- 700 -->
+            <button onclick="copyToClipboard('#4b3e08', 'carluxo 700')" class="group p-2.5 rounded-xl bg-carluxo-700 text-carluxo-100 hover:scale-105 transition-all text-left shadow">
+              <span class="block text-xs font-bold">700</span>
+              <span class="block text-[10px] font-mono opacity-80 uppercase">#4b3e08</span>
+            </button>
+            <!-- 800 -->
+            <button onclick="copyToClipboard('#171303', 'carluxo 800')" class="group p-2.5 rounded-xl bg-carluxo-800 text-carluxo-200 border border-carluxo-700 hover:scale-105 transition-all text-left shadow">
+              <span class="block text-xs font-bold">800</span>
+              <span class="block text-[10px] font-mono opacity-80 uppercase">#171303</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <!-- CONTAINER PRINCIPAL DOS COMPONENTES -->
+  <main id="components" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-16">
+
+    <!-- ========================================== -->
+    <!-- 2. MENUS E NAVEGAÇÃO                       -->
+    <!-- ========================================== -->
+    <section class="space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-flavio-600"></span>
+          2. Menus e Navegação
+        </h2>
+        <p class="text-xs text-slate-500">Exemplos de barras superiores, menus dropdowns funcionais, abas e navegação contextual.</p>
+      </div>
+
+      <!-- NAVBAR CLARA -->
+      <div class="space-y-2">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">A) Navbar Versão Clara (Light Theme)</span>
+        <nav class="bg-white rounded-2xl shadow-sm border border-slate-200 px-4 py-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-flavio-600 flex items-center justify-center text-white font-black text-lg shadow-sm">
+                V
+              </div>
+              <span class="font-bold text-slate-800 tracking-tight">VerdeOuuro <span class="text-flavio-600 font-normal">App</span></span>
+            </div>
+
+            <!-- Links Desktop -->
+            <div class="hidden md:flex items-center gap-1">
+              <a href="#" class="px-3 py-2 rounded-lg text-sm font-semibold text-flavio-700 bg-flavio-50">Dashboard</a>
+              <a href="#" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-flavio-600 hover:bg-slate-50 transition">Projetos</a>
+              <a href="#" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-flavio-600 hover:bg-slate-50 transition">Relatórios</a>
+              <a href="#" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-flavio-600 hover:bg-slate-50 transition flex items-center gap-1.5">
+                Configurações
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-carluxo-400 text-carluxo-800">NOVO</span>
+              </a>
+            </div>
+
+            <!-- Botões Direitos -->
+            <div class="hidden md:flex items-center gap-3">
+              <button class="p-2 text-slate-500 hover:text-flavio-600 rounded-lg hover:bg-slate-100 transition relative">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-carluxo-400"></span>
+              </button>
+              <button class="px-4 py-2 rounded-xl bg-flavio-600 text-white font-medium text-sm hover:bg-flavio-700 transition shadow-sm">
+                Criar Novo
+              </button>
+            </div>
+
+            <!-- Botão Mobile Toggle -->
+            <button onclick="toggleElement('mobile-menu-light')" class="md:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+
+          <!-- Menu Mobile Ocultável -->
+          <div id="mobile-menu-light" class="hidden md:hidden pt-4 pb-2 border-t border-slate-100 mt-3 space-y-2">
+            <a href="#" class="block px-3 py-2 rounded-lg text-sm font-semibold text-flavio-700 bg-flavio-50">Dashboard</a>
+            <a href="#" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">Projetos</a>
+            <a href="#" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">Relatórios</a>
+            <a href="#" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">Configurações</a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- NAVBAR ESCURA COM NEON & DROPDOWN DE PERFIL -->
+      <div class="space-y-2">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">B) Navbar Versão Escura (Dark Neon & Profile Dropdown)</span>
+        <nav class="bg-flavio-800 rounded-2xl shadow-xl border border-flavio-700/80 px-4 py-3 text-white">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-flavio-400 flex items-center justify-center text-flavio-800 font-black text-lg shadow-md shadow-flavio-400/20">
+                ⚡
+              </div>
+              <span class="font-bold text-white tracking-tight">VerdeOuuro <span class="text-flavio-400 font-light">Pro</span></span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-6 text-sm">
+              <a href="#" class="text-flavio-400 font-semibold border-b-2 border-flavio-400 pb-0.5">Visão Geral</a>
+              <a href="#" class="text-slate-300 hover:text-flavio-300 transition">Análises</a>
+              <a href="#" class="text-slate-300 hover:text-flavio-300 transition">Finanças</a>
+              <a href="#" class="text-carluxo-300 hover:text-carluxo-200 transition font-medium flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-carluxo-400"></span>
+                VIP Club
+              </a>
+            </div>
+
+            <!-- Profile Dropdown Interativo -->
+            <div class="relative">
+              <button onclick="toggleElement('profile-dropdown')" class="flex items-center gap-3 p-1.5 rounded-xl hover:bg-flavio-700/60 transition focus:outline-none border border-flavio-700">
+                <div class="w-8 h-8 rounded-lg bg-flavio-600 text-white flex items-center justify-center font-bold text-xs ring-2 ring-flavio-400">
+                  CS
+                </div>
+                <div class="text-left hidden sm:block">
+                  <span class="block text-xs font-bold text-white leading-tight">Carlos Silva</span>
+                  <span class="block text-[10px] text-flavio-300">Administrador</span>
+                </div>
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+
+              <!-- Menu Dropdown -->
+              <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-56 bg-flavio-800 border border-flavio-600 rounded-xl shadow-2xl py-2 z-30 text-xs">
+                <div class="px-4 py-2 border-b border-flavio-700">
+                  <p class="font-bold text-white">Carlos Silva</p>
+                  <p class="text-slate-400 text-[11px]">carlos@verdeouuro.com</p>
+                </div>
+                <a href="#" class="block px-4 py-2 text-slate-200 hover:bg-flavio-700 hover:text-flavio-300 transition">Meu Perfil</a>
+                <a href="#" class="block px-4 py-2 text-slate-200 hover:bg-flavio-700 hover:text-flavio-300 transition">Faturamento</a>
+                <a href="#" class="block px-4 py-2 text-carluxo-400 hover:bg-flavio-700 transition">Preferências Douradas</a>
+                <div class="border-t border-flavio-700 my-1"></div>
+                <a href="#" class="block px-4 py-2 text-rose-400 hover:bg-flavio-700 transition">Sair da Conta</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- TABS (ABAS) INTERATIVAS, BREADCRUMBS & PAGINAÇÃO -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+        <!-- Sidebar Compacta + Tabs -->
+        <div class="lg:col-span-8 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="text-sm font-bold text-slate-800">Abas Interativas (Tabs System)</h3>
+            <span class="text-xs text-slate-400">Clique para alternar o conteúdo</span>
+          </div>
+
+          <!-- Tab Bar -->
+          <div class="flex border-b border-slate-200 gap-2">
+            <button onclick="switchTab('tab-1')" id="btn-tab-1" class="tab-btn px-4 py-2 text-xs font-bold text-flavio-600 border-b-2 border-flavio-600 transition">
+              Visão Geral
+            </button>
+            <button onclick="switchTab('tab-2')" id="btn-tab-2" class="tab-btn px-4 py-2 text-xs font-medium text-slate-500 hover:text-slate-800 border-b-2 border-transparent transition">
+              Métricas & Dados
+            </button>
+            <button onclick="switchTab('tab-3')" id="btn-tab-3" class="tab-btn px-4 py-2 text-xs font-medium text-slate-500 hover:text-slate-800 border-b-2 border-transparent transition">
+              Integrações
+            </button>
+          </div>
+
+          <!-- Conteúdo das Abas -->
+          <div id="tab-1" class="tab-content text-xs text-slate-600 leading-relaxed bg-flavio-50/50 p-4 rounded-xl border border-flavio-100">
+            <p class="font-semibold text-flavio-800 mb-1">Painel da Visão Geral Ativo</p>
+            Esta seção exibe o resumo completo das atividades recentes do sistema. A barra superior usa a cor do tema primário para indicar foco ativo.
+          </div>
+          <div id="tab-2" class="tab-content hidden text-xs text-slate-600 leading-relaxed bg-carluxo-50 p-4 rounded-xl border border-carluxo-200">
+            <p class="font-semibold text-carluxo-800 mb-1">Painel de Métricas & Desempenho</p>
+            Gráficos estatísticos e relatórios financeiros em tempo real processados via servidores locais.
+          </div>
+          <div id="tab-3" class="tab-content hidden text-xs text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <p class="font-semibold text-slate-800 mb-1">Configuração de APIs & Webhooks</p>
+            Conecte suas ferramentas de automação externas com chaves de acesso seguras.
+          </div>
+        </div>
+
+        <!-- Breadcrumbs & Paginação -->
+        <div class="lg:col-span-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800 mb-3">Breadcrumbs & Navegação</h3>
+            <nav class="flex text-xs font-medium text-slate-500" aria-label="Breadcrumb">
+              <ol class="inline-flex items-center space-x-1 md:space-x-2">
+                <li><a href="#" class="hover:text-flavio-600">Home</a></li>
+                <li><span class="text-slate-300">/</span></li>
+                <li><a href="#" class="hover:text-flavio-600">Projetos</a></li>
+                <li><span class="text-slate-300">/</span></li>
+                <li class="text-flavio-700 font-bold">VerdeOuuro UI</li>
+              </ol>
+            </nav>
+          </div>
+
+          <div class="border-t border-slate-100 pt-4">
+            <h4 class="text-xs font-bold text-slate-700 mb-2">Paginação</h4>
+            <div class="flex items-center justify-between">
+              <button class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">Anterior</button>
+              <div class="flex gap-1 text-xs font-bold">
+                <span class="w-7 h-7 rounded-lg bg-flavio-600 text-white flex items-center justify-center">1</span>
+                <button class="w-7 h-7 rounded-lg text-slate-600 hover:bg-slate-100 flex items-center justify-center">2</button>
+                <button class="w-7 h-7 rounded-lg text-slate-600 hover:bg-slate-100 flex items-center justify-center">3</button>
+              </div>
+              <button class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">Próximo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. BOTÕES E VARIAÇÕES                      -->
+    <!-- ========================================== -->
+    <section class="space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-flavio-400"></span>
+          3. Botões e Ações
+        </h2>
+        <p class="text-xs text-slate-500">Variantes sólidas, outline, ghost, estados de carregamento e grupos segmentados.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+        <!-- Variações de Estilo Sólido & Neon -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">A) Botões Sólidos com Contraste Correto</h3>
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- flavio Standard -->
+            <button class="px-4 py-2.5 rounded-xl bg-flavio-600 text-white font-semibold text-sm hover:bg-flavio-700 active:scale-95 transition shadow-sm">
+              flavio (600)
+            </button>
+
+            <!-- flavio Neon (400) com Texto Escuro (800) -->
+            <button class="px-4 py-2.5 rounded-xl bg-flavio-400 text-flavio-800 font-extrabold text-sm hover:bg-flavio-300 active:scale-95 transition shadow-md shadow-flavio-400/30">
+              Neon Accent (400)
+            </button>
+
+            <!-- carluxo Dourado (400) com Texto Escuro (800) -->
+            <button class="px-4 py-2.5 rounded-xl bg-carluxo-400 text-carluxo-800 font-bold text-sm hover:bg-carluxo-300 active:scale-95 transition shadow-sm">
+              Dourado (400)
+            </button>
+
+            <!-- Dark flavio (800) -->
+            <button class="px-4 py-2.5 rounded-xl bg-flavio-800 text-flavio-200 font-semibold text-sm hover:bg-flavio-700 active:scale-95 transition shadow-sm">
+              Escuro (800)
+            </button>
+          </div>
+        </div>
+
+        <!-- Outline, Ghost & Ícones -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">B) Outline, Ghost e Com Ícone</h3>
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Outline flavio -->
+            <button class="px-4 py-2.5 rounded-xl border-2 border-flavio-600 text-flavio-700 font-bold text-sm hover:bg-flavio-50 active:scale-95 transition">
+              Outline flavio
+            </button>
+
+            <!-- Outline carluxo -->
+            <button class="px-4 py-2.5 rounded-xl border-2 border-carluxo-400 text-carluxo-700 font-bold text-sm hover:bg-carluxo-50 active:scale-95 transition">
+              Outline Dourado
+            </button>
+
+            <!-- Ghost -->
+            <button class="px-4 py-2.5 rounded-xl text-flavio-700 font-semibold text-sm hover:bg-flavio-100/60 active:scale-95 transition">
+              Botão Ghost
+            </button>
+
+            <!-- Ícone SVG -->
+            <button class="px-4 py-2.5 rounded-xl bg-flavio-600 text-white font-semibold text-sm hover:bg-flavio-700 transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              Adicionar Item
+            </button>
+
+            <!-- State Loading -->
+            <button class="px-4 py-2.5 rounded-xl bg-flavio-600 text-white font-semibold text-sm opacity-80 cursor-not-allowed flex items-center gap-2">
+              <svg class="w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              Processando...
+            </button>
+          </div>
+        </div>
+
+        <!-- Tamanhos & Segmented Control -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-slate-100">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">C) Tamanhos de Botão</h3>
+            <div class="flex items-center gap-3">
+              <button class="px-2.5 py-1.5 rounded-lg bg-flavio-600 text-white font-medium text-xs">Pequeno (sm)</button>
+              <button class="px-4 py-2 rounded-xl bg-flavio-600 text-white font-medium text-sm">Médio (md)</button>
+              <button class="px-6 py-3 rounded-xl bg-flavio-600 text-white font-bold text-base shadow-md">Grande (lg)</button>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">D) Grupo Segmentado (Segmented Control)</h3>
+            <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold">
+              <button class="px-3 py-1.5 rounded-lg bg-white text-flavio-700 shadow-sm">Diário</button>
+              <button class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">Semanal</button>
+              <button class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">Mensal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. CARDS (CARTÕES COMPONENTIZADOS)         -->
+    <!-- ========================================== -->
+    <section class="space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-carluxo-400"></span>
+          4. Cards e Blocos Informativos
+        </h2>
+        <p class="text-xs text-slate-500">Cartões funcionais para métricas, planos de precificação, projetos e perfis de usuário.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- CARD 1: KPI / MÉTRICA FINANCEIRA -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-slate-500">Receita Total</span>
+              <span class="p-2 rounded-xl bg-flavio-100 text-flavio-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </span>
+            </div>
+            <div class="text-2xl font-black text-slate-900">R$ 148.500</div>
+            <div class="flex items-center gap-1.5 mt-2 text-xs font-bold text-flavio-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              +24.8% <span class="font-normal text-slate-400">vs mês anterior</span>
+            </div>
+          </div>
+
+          <!-- Mini gráfico simulado em CSS -->
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-end gap-1.5 h-10">
+            <div class="flex-1 bg-flavio-100 rounded-t h-4"></div>
+            <div class="flex-1 bg-flavio-200 rounded-t h-6"></div>
+            <div class="flex-1 bg-flavio-300 rounded-t h-5"></div>
+            <div class="flex-1 bg-flavio-400 rounded-t h-8"></div>
+            <div class="flex-1 bg-flavio-500 rounded-t h-10"></div>
+          </div>
+        </div>
+
+        <!-- CARD 2: PLANO / ASSINATURA EM DESTAQUE (DARK + NEON) -->
+        <div class="bg-flavio-800 p-6 rounded-2xl border-2 border-flavio-400 shadow-xl relative flex flex-col justify-between text-white">
+          <span class="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-carluxo-400 text-carluxo-800 text-[10px] font-extrabold uppercase tracking-wider shadow">
+            Mais Popular
+          </span>
+
+          <div>
+            <span class="text-xs font-bold uppercase text-flavio-300">Plano Pro Verde</span>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span class="text-3xl font-black text-white">R$ 89</span>
+              <span class="text-xs text-slate-300">/mês</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-2">Para equipes em expansão que exigem recursos avançados.</p>
+
+            <ul class="mt-4 space-y-2 text-xs text-slate-200">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-flavio-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Projetos Ilimitados
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-flavio-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Exportação de Código UI
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-carluxo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Suporte Dourado 24/7
+              </li>
+            </ul>
+          </div>
+
+          <button class="mt-6 w-full py-2.5 rounded-xl bg-flavio-400 text-flavio-800 font-extrabold text-xs uppercase tracking-wider hover:bg-flavio-300 transition shadow-md shadow-flavio-400/20">
+            Assinar Agora
+          </button>
+        </div>
+
+        <!-- CARD 3: EDITORIAL / PROJETO COM GRADIENTE -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-24 bg-gradient-to-r from-flavio-700 via-flavio-600 to-carluxo-500 p-4 flex items-end">
+              <span class="px-2.5 py-1 rounded-md bg-black/40 backdrop-blur-sm text-white text-[10px] font-bold uppercase">Design System</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-slate-900 text-base">Módulo Financeiro</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Desenvolvimento do kit visual para a nova plataforma bancária.</p>
+              
+              <div class="mt-4 space-y-1.5">
+                <div class="flex justify-between text-[11px] font-medium text-slate-600">
+                  <span>Progresso</span>
+                  <span class="font-bold text-flavio-600">75%</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                  <div class="bg-flavio-500 h-2 rounded-full" style="width: 75%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-400">Atualizado há 2h</span>
+            <a href="#" class="font-bold text-flavio-700 hover:underline">Ver detalhes &rarr;</a>
+          </div>
+        </div>
+
+        <!-- CARD 4: PERFIL DE USUÁRIO -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center text-center justify-between">
+          <div class="w-full">
+            <div class="relative inline-block mb-3">
+              <div class="w-16 h-16 rounded-full bg-carluxo-200 text-carluxo-800 font-black text-xl flex items-center justify-center ring-4 ring-flavio-400 shadow">
+                AM
+              </div>
+              <span class="absolute bottom-0 right-0 w-4 h-4 bg-flavio-400 border-2 border-white rounded-full"></span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm">Amanda Mendes</h3>
+            <p class="text-xs text-slate-500">Lead Product Designer</p>
+
+            <div class="flex justify-center gap-1.5 mt-3">
+              <span class="px-2 py-0.5 rounded-full bg-flavio-100 text-flavio-800 text-[10px] font-semibold">UX/UI</span>
+              <span class="px-2 py-0.5 rounded-full bg-carluxo-100 text-carluxo-800 text-[10px] font-semibold">Tailwind</span>
+            </div>
+          </div>
+
+          <div class="w-full mt-5 pt-4 border-t border-slate-100 flex gap-2">
+            <button class="flex-1 py-1.5 rounded-lg border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-50">Mensagem</button>
+            <button class="flex-1 py-1.5 rounded-lg bg-flavio-600 text-white font-semibold text-xs hover:bg-flavio-700">Seguir</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. FORMULÁRIOS E CONTROLES INTERATIVOS    -->
+    <!-- ========================================== -->
+    <section class="space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-flavio-600"></span>
+          5. Formulários e Controles
+        </h2>
+        <p class="text-xs text-slate-500">Campos de entrada, estados de validação, seletores customizados e switches.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Input Normal -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Campo Padrão (Foco Verde)</label>
+            <input type="text" placeholder="Digite seu nome..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-flavio-500 focus:border-flavio-500 transition">
+          </div>
+
+          <!-- Input Estado Sucesso -->
+          <div>
+            <label class="block text-xs font-bold text-flavio-700 mb-1.5">Validação de Sucesso</label>
+            <div class="relative">
+              <input type="text" value="carlos.silva@verde.com" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-flavio-600 bg-flavio-50 text-flavio-900 text-sm font-medium focus:outline-none pr-10">
+              <svg class="w-5 h-5 text-flavio-600 absolute right-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <span class="text-[10px] text-flavio-600 font-bold mt-1 block">Email verificado no sistema.</span>
+          </div>
+
+          <!-- Input Estado Destaque/Aviso Dourado -->
+          <div>
+            <label class="block text-xs font-bold text-carluxo-700 mb-1.5">Aviso / Destaque Dourado</label>
+            <input type="text" value="CÓDIGO-PROMO-GOLD" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-carluxo-400 bg-carluxo-50 text-carluxo-900 text-sm font-bold focus:outline-none">
+            <span class="text-[10px] text-carluxo-700 font-bold mt-1 block">Cupom VIP aplicado com sucesso.</span>
+          </div>
+        </div>
+
+        <!-- Input com Botão Acoplado & Select Customizado -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Input com Ação Acoplada</label>
+            <div class="flex">
+              <input type="text" placeholder="Insira o domínio..." class="flex-1 px-3.5 py-2.5 rounded-l-xl border border-r-0 border-slate-300 text-sm focus:outline-none focus:ring-1 focus:ring-flavio-500">
+              <button class="px-5 py-2.5 rounded-r-xl bg-flavio-600 text-white font-bold text-sm hover:bg-flavio-700 transition">
+                Buscar
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Select com Estilo Customizado</label>
+            <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-flavio-500">
+              <option>Selecione um plano de assinatura...</option>
+              <option>Plano Básico Esmeralda</option>
+              <option>Plano Avançado Pro</option>
+              <option>Plano Corporativo Dourado VIP</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Checkboxes, Radio Cards & Switches Interativos -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-slate-100">
+          
+          <!-- Checkboxes Customizados -->
+          <div class="space-y-3">
+            <span class="block text-xs font-bold text-slate-700">Checkboxes Customizados</span>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded text-flavio-600 focus:ring-flavio-500 border-slate-300 accent-flavio-600">
+              <span class="text-xs text-slate-700 font-medium">Notificações por e-mail</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded text-carluxo-500 focus:ring-carluxo-400 border-slate-300 accent-carluxo-500">
+              <span class="text-xs text-slate-700 font-medium">Relatório Semanal Dourado</span>
+            </label>
+          </div>
+
+          <!-- Radio Cards Selecionáveis -->
+          <div class="space-y-2">
+            <span class="block text-xs font-bold text-slate-700">Radio Cards Interativos</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="selectRadioCard(this)" class="radio-card active p-3 rounded-xl border-2 border-flavio-600 bg-flavio-50/60 text-left">
+                <span class="block text-xs font-bold text-flavio-800">Mensal</span>
+                <span class="block text-[10px] text-slate-500">Sem desconto</span>
+              </button>
+              <button type="button" onclick="selectRadioCard(this)" class="radio-card p-3 rounded-xl border border-slate-200 text-left hover:border-slate-300">
+                <span class="block text-xs font-bold text-slate-800">Anual</span>
+                <span class="block text-[10px] text-flavio-600 font-bold">-20% OFF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Toggle Switches Funcionais -->
+          <div class="space-y-3">
+            <span class="block text-xs font-bold text-slate-700">Toggle Switches Interativos</span>
+            
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-slate-600">Modo de Alta Performance</span>
+              <button onclick="toggleSwitch(this)" class="switch-btn w-11 h-6 bg-flavio-600 rounded-full p-1 transition-colors duration-200">
+                <div class="switch-dot w-4 h-4 bg-white rounded-full transform translate-x-5 transition-transform duration-200"></div>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-slate-600">Notificações Douradas</span>
+              <button onclick="toggleSwitch(this)" class="switch-btn w-11 h-6 bg-slate-300 rounded-full p-1 transition-colors duration-200">
+                <div class="switch-dot w-4 h-4 bg-white rounded-full transition-transform duration-200"></div>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. ALERTAS, BADGES, PROGRESSO & MODAL      -->
+    <!-- ========================================== -->
+    <section class="space-y-6">
+      <div class="border-b border-slate-200 pb-3">
+        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-carluxo-500"></span>
+          6. Alertas, Badges, Progresso e Modal Interativo
+        </h2>
+        <p class="text-xs text-slate-500">Banners de notificação, etiquetas coloridas, barras animadas e pop-ups.</p>
+      </div>
+
+      <!-- Banners de Alerta -->
+      <div class="space-y-3">
+        <!-- Banner flavio -->
+        <div class="p-4 rounded-2xl bg-flavio-50 border border-flavio-200 text-flavio-800 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="p-2 rounded-xl bg-flavio-400 text-flavio-800">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold">Atualização do Design System Concluída</p>
+              <p class="text-[11px] text-flavio-700">Todos os novos tokens da paleta foram sincronizados com sucesso.</p>
+            </div>
+          </div>
+          <button class="text-xs font-bold text-flavio-700 hover:text-flavio-900">Fechar</button>
+        </div>
+
+        <!-- Banner carluxo -->
+        <div class="p-4 rounded-2xl bg-carluxo-50 border border-carluxo-200 text-carluxo-800 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="p-2 rounded-xl bg-carluxo-400 text-carluxo-800">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold">Aviso de Assinatura VIP</p>
+              <p class="text-[11px] text-carluxo-700">Sua conta possui créditos dourados acumulados disponíveis para resgate.</p>
+            </div>
+          </div>
+          <button class="text-xs font-bold text-carluxo-700 hover:text-carluxo-900">Resgatar</button>
+        </div>
+      </div>
+
+      <!-- Badges, Progresso e Ações de Modal/Toast -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Badges & Pills -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Coleção de Badges e Tag Pills</h3>
+          
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-flavio-100 text-flavio-800 text-xs font-bold">flavio Light</span>
+            <span class="px-2.5 py-1 rounded-full bg-flavio-400 text-flavio-800 text-xs font-extrabold">flavio Neon</span>
+            <span class="px-2.5 py-1 rounded-full bg-flavio-600 text-white text-xs font-semibold">flavio Solid</span>
+            <span class="px-2.5 py-1 rounded-full bg-carluxo-100 text-carluxo-800 text-xs font-bold">Dourado Soft</span>
+            <span class="px-2.5 py-1 rounded-full bg-carluxo-400 text-carluxo-800 text-xs font-extrabold">Dourado VIP</span>
+            <span class="px-2.5 py-1 rounded-full bg-flavio-800 text-flavio-300 text-xs font-bold">Dark Pill</span>
+          </div>
+
+          <!-- Barras de Progresso -->
+          <div class="space-y-3 pt-2">
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+                <span>Armazenamento em Nuvem</span>
+                <span class="text-flavio-600">65%</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                <div class="bg-flavio-500 h-2.5 rounded-full" style="width: 65%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+                <span>Meta de Vendas Dourada</span>
+                <span class="text-carluxo-600">88%</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                <div class="bg-carluxo-400 h-2.5 rounded-full" style="width: 88%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disparadores de Interação (Modal & Toast) -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Disparadores de Componentes Flutuantes</h3>
+            <p class="text-xs text-slate-600 mb-4">Clique nos botões abaixo para testar o modal pop-up e as notificações toast dinâmicas.</p>
+
+            <div class="flex flex-wrap gap-3">
+              <!-- Botão Abrir Modal -->
+              <button onclick="openModal()" class="px-4 py-2.5 rounded-xl bg-flavio-600 text-white font-bold text-xs hover:bg-flavio-700 transition shadow-sm flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                Abrir Modal Interativo
+              </button>
+
+              <!-- Botão Disparar Toast -->
+              <button onclick="triggerToast('Operação realizada com sucesso!', 'flavio')" class="px-4 py-2.5 rounded-xl bg-carluxo-400 text-carluxo-800 font-extrabold text-xs hover:bg-carluxo-300 transition shadow-sm flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                Testar Notificação Toast
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-500">
+            <strong>Dica de Acessibilidade:</strong> O modal pode ser fechado clicando no fundo ou pressionando a tecla <kbd class="px-1 py-0.5 bg-white border rounded font-mono">ESC</kbd>.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- COMPONENTE MODAL INTERATIVO                -->
+  <!-- ========================================== -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+    <div id="modal-box" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform scale-95 transition-transform duration-300 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-flavio-100 text-flavio-700 flex items-center justify-center font-bold">
+            ✓
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Confirmação de Ação</h3>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Você está prestes a aplicar as alterações de estilo do VerdeOuuro Design System no projeto principal. Deseja prosseguir com a atualização?
+      </p>
+
+      <div class="p-3 rounded-xl bg-carluxo-50 border border-carluxo-200 text-[11px] text-carluxo-800 font-medium">
+        ⭐ Esta ação irá sincronizar automaticamente os tokens de cor flavio e carluxo.
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-50">
+          Cancelar
+        </button>
+        <button onclick="closeModal(); triggerToast('Ação confirmada com sucesso!', 'flavio')" class="px-4 py-2 rounded-xl bg-flavio-600 text-white font-bold text-xs hover:bg-flavio-700">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RODAPÉ DA PÁGINA -->
+  <footer class="mt-20 border-t border-slate-200 bg-white py-8 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4">
+      <p class="font-bold text-slate-700">VerdeOuuro UI Kit & Design System</p>
+      <p class="mt-1">Construído com Tailwind CSS CDN • Cores flavio (#00ff84 / #008c49) e carluxo (#e6be19 / #b29314)</p>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- SCRIPT VANILLA JS PARA INTERATIVIDADE     -->
+  <!-- ========================================== -->
+  <script>
+    // 1. Toggle de Elementos Genéricos (Dropdowns, Mobile Menu)
+    function toggleElement(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('hidden');
+      }
+    }
+
+    // 2. Copiar Código HEX para Clipboard com Toast
+    function copyToClipboard(text, colorName) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+      } else {
+        const input = document.createElement('input');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+      }
+      triggerToast(`Cor ${colorName} (${text}) copiada!`, 'flavio');
+    }
+
+    // 3. Sistema de Abas Interativas (Tabs)
+    function switchTab(tabId) {
+      // Ocultar todos os conteúdos
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      // Resetar estilo de todos os botões
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('text-flavio-600', 'border-flavio-600', 'font-bold');
+        btn.classList.add('text-slate-500', 'border-transparent', 'font-medium');
+      });
+
+      // Ativar aba selecionada
+      const activeContent = document.getElementById(tabId);
+      if (activeContent) activeContent.classList.remove('hidden');
+
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-500', 'border-transparent', 'font-medium');
+        activeBtn.classList.add('text-flavio-600', 'border-flavio-600', 'font-bold');
+      }
+    }
+
+    // 4. Seleção de Radio Cards
+    function selectRadioCard(btnElement) {
+      const parent = btnElement.parentElement;
+      parent.querySelectorAll('.radio-card').forEach(card => {
+        card.classList.remove('border-2', 'border-flavio-600', 'bg-flavio-50/60');
+        card.classList.add('border', 'border-slate-200');
+        const title = card.querySelector('span');
+        if (title) {
+          title.classList.remove('text-flavio-800');
+          title.classList.add('text-slate-800');
+        }
+      });
+
+      btnElement.classList.remove('border', 'border-slate-200');
+      btnElement.classList.add('border-2', 'border-flavio-600', 'bg-flavio-50/60');
+      const activeTitle = btnElement.querySelector('span');
+      if (activeTitle) {
+        activeTitle.classList.remove('text-slate-800');
+        activeTitle.classList.add('text-flavio-800');
+      }
+    }
+
+    // 5. Toggle Switch Interativo
+    function toggleSwitch(btnElement) {
+      const dot = btnElement.querySelector('.switch-dot');
+      if (btnElement.classList.contains('bg-flavio-600')) {
+        btnElement.classList.remove('bg-flavio-600');
+        btnElement.classList.add('bg-slate-300');
+        dot.classList.remove('translate-x-5');
+      } else {
+        btnElement.classList.remove('bg-slate-300');
+        btnElement.classList.add('bg-flavio-600');
+        dot.classList.add('translate-x-5');
+      }
+    }
+
+    // 6. Modal Pop-up Handlers
+    function openModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      const box = document.getElementById('modal-box');
+      backdrop.classList.remove('hidden');
+      setTimeout(() => {
+        backdrop.classList.remove('opacity-0');
+        box.classList.remove('scale-95');
+        box.classList.add('scale-100');
+      }, 10);
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      const box = document.getElementById('modal-box');
+      backdrop.classList.add('opacity-0');
+      box.classList.remove('scale-100');
+      box.classList.add('scale-95');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    // Fechar Modal ao pressionar ESC ou clicar fora
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    document.getElementById('modal-backdrop')?.addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    // 7. Notificações Toast Flutuantes
+    function triggerToast(message, type = 'flavio') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-xs font-bold flex items-center gap-2 transform transition-all duration-300 translate-y-4 opacity-0 ${
+        type === 'flavio' 
+          ? 'bg-flavio-800 text-flavio-300 border border-flavio-500' 
+          : 'bg-carluxo-400 text-carluxo-800'
+      }`;
+
+      toast.innerHTML = `
+        <svg class="w-4 h-4 text-flavio-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <span>${message}</span>
+      `;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      }, 10);
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

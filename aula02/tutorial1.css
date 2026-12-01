@@ -140,3 +140,6 @@ nav a {
 #introducao h2 { border-bottom: 2px solid var(--cor-200); padding-bottom: 0.3rem; }
 .titulo-secao { color: var(--cor-400); }
 #atividades h2 { color: var(--cor-500); }
+body {
+    background-image: url("");
+}
