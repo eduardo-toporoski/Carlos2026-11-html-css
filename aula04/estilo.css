@@ -1,0 +1,270 @@
+/* Reset básico e configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  body {
+    background-color: #f4f7f9;
+    color: #1e293b;
+    line-height: 1.6;
+  }
+  
+  /* Cabeçalho e Navegação */
+  #topo {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  }
+  
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #38bdf8;
+  }
+  
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+  }
+  
+  nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+  
+  nav a:hover {
+    color: #38bdf8;
+  }
+  
+  /* Conteúdo Principal */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+  
+  /* Seção 1: Introdução */
+  #introducao {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin-bottom: 50px;
+    border-left: 6px solid #0284c7;
+  }
+  
+  #introducao h1 {
+    font-size: 2.2rem;
+    color: #0f172a;
+    margin-bottom: 20px;
+  }
+  
+  .imagem-destaque {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    display: block;
+  }
+  
+  #introducao h2 {
+    font-size: 1.3rem;
+    color: #0284c7;
+    margin-top: 20px;
+    margin-bottom: 8px;
+  }
+  
+  #introducao p {
+    color: #475569;
+    margin-bottom: 10px;
+  }
+  
+  #introducao a {
+    color: #0284c7;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  
+  /* Seção 2: Serviços (Atividades) */
+  #atividades {
+    margin-bottom: 50px;
+  }
+  
+  .titulo-secao {
+    text-align: center;
+    font-size: 1.8rem;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+  
+  .subtitulo-secao {
+    text-align: center;
+    color: #475569;
+    max-width: 700px;
+    margin: 0 auto 35px auto;
+  }
+  
+  .cards {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  
+  .card {
+    background-color: #ffffff;
+    flex: 1 1 calc(50% - 20px);
+    min-width: 260px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid #cbd5e1;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Card em Destaque */
+  .card.destaque {
+    border-top: 4px solid #0284c7;
+    background-color: #f0f9ff;
+  }
+  
+  .card h3 {
+    font-size: 1.25rem;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+  
+  .card p {
+    color: #475569;
+    margin-bottom: 25px;
+    flex-grow: 1;
+  }
+  
+  /* Botões */
+  .botao {
+    display: inline-block;
+    text-align: center;
+    background-color: #0f172a;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease;
+  }
+  
+  .botao:hover {
+    background-color: #334155;
+  }
+  
+  .card.destaque .botao {
+    background-color: #0284c7;
+  }
+  
+  .card.destaque .botao:hover {
+    background-color: #0369a1;
+  }
+  
+  /* Seção 3: Diferenciais */
+  #diferenciais {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  }
+  
+  #diferenciais p {
+    color: #475569;
+    margin-top: 15px;
+    margin-bottom: 20px;
+  }
+  
+  .lista-beneficios {
+    margin-left: 25px;
+    margin-bottom: 25px;
+    color: #334155;
+  }
+  
+  .lista-beneficios li {
+    margin-bottom: 10px;
+  }
+  
+  blockquote {
+    background-color: #f8fafc;
+    border-left: 4px solid #0284c7;
+    padding: 15px 20px;
+    font-style: italic;
+    color: #334155;
+    border-radius: 0 6px 6px 0;
+  }
+  
+  /* Rodapé */
+  #contato {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+  }
+  
+  #contato p {
+    margin-bottom: 5px;
+  }
+  
+  /* Responsividade para telas menores */
+  @media (max-width: 768px) {
+    #topo {
+      flex-direction: column;
+      gap: 15px;
+    }
+  
+    nav ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+  
+    #introducao, #diferenciais {
+      padding: 25px;
+    }
+  
+    #introducao h1 {
+      font-size: 1.7rem;
+    }
+  
+    .imagem-destaque {
+      max-height: 220px;
+    }
+  
+    .card {
+      flex: 1 1 100%;
+    }
+  }

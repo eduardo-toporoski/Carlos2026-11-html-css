@@ -1,0 +1,145 @@
+/* 1. VARIÁVEIS DINÂMICAS DE TEMA */
+/* Tema 1 (Verde - Padrão) */
+:root, :root[data-theme="1"] {
+  --cor-50: #eff5f1;
+  --cor-100: #b4f7cd;
+  --cor-200: #81f1aa;
+  --cor-300: #4deb87;
+  --cor-400: #19e665;
+  --cor-500: #14b24e;
+  --cor-600: #0e7e37;
+  --cor-700: #084b21;
+  --cor-800: #03170a;
+}
+
+/* Tema 2 (Roxo) */
+:root[data-theme="2"] {
+  --cor-50: #f5eff5;
+  --cor-100: #eeb4f7;
+  --cor-200: #e281f1;
+  --cor-300: #d64deb;
+  --cor-400: #cb19e6;
+  --cor-500: #9d14b2;
+  --cor-600: #6f0e7e;
+  --cor-700: #42084b;
+  --cor-800: #140317;
+}
+
+/* Tema 3 (Vermelho) */
+:root[data-theme="3"] {
+  --cor-50: #f5eff0;
+  --cor-100: #f7b4bd;
+  --cor-200: #f18190;
+  --cor-300: #eb4d62;
+  --cor-400: #e61934;
+  --cor-500: #b21429;
+  --cor-600: #7e0e1d;
+  --cor-700: #4b0811;
+  --cor-800: #170305;
+}
+
+/* 2. ESTILOS GERAIS */
+body {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  line-height: 1.7;
+  color: var(--cor-800);
+  margin: 0;
+  transition: color 0.3s, background-color 0.3s; /* Deixa a troca de cor suave */
+}
+
+h1 { color: var(--cor-500); font-size: 2rem; }
+h2 { color: var(--cor-400); }
+h3 { color: var(--cor-300); }
+
+h1, h2, h3 { font-family: Avantgarde, TeX Gyre Adventor, URW Gothic L, sans-serif; }
+p { max-width: 75ch; }
+
+header {
+  background-color: var(--cor-700);
+  color: var(--cor-50);
+  padding: 1rem 2rem;
+  transition: 0.3s;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 3. CLASSES (Cards e Botões) */
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin: 0 0 0.5rem 0;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.card {
+  border-color: var(--cor-800);
+  background-color: var(--cor-400);
+  border: 1px solid var(--cor-800);
+  border-radius: 10px;
+  padding: 1.25rem;
+  flex: 1 1 240px;
+  transition: 0.3s;
+}
+
+.card h3 { color: var(--cor-50); }
+.card.destaque h3 { color: var(--cor-800); }
+
+.destaque {
+  background-color: var(--cor-50);
+  border-color: var(--cor-800);
+}
+
+.botao {
+  display: inline-block;
+  background-color: var(--cor-50);
+  color: var(--cor-800);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.botao:hover { background-color: var(--cor-500); color: white; }
+
+.destaque .botao {
+  background-color: var(--cor-600);
+  color: var(--cor-50);
+}
+
+.destaque .botao:hover { background-color: var(--cor-500); }
+
+/* 4. SEÇÕES E IDs */
+#topo { border-bottom: 4px solid var(--cor-300); }
+#introducao { background-color: var(--cor-50); padding: 2rem; transition: 0.3s; }
+#atividades { padding: 2rem; }
+#contato {
+  background-color: var(--cor-400);
+  color: var(--cor-800);
+  text-align: center;
+  padding: 1.5rem;
+  transition: 0.3s;
+}
+
+#introducao h2 { border-bottom: 2px solid var(--cor-200); padding-bottom: 0.3rem; }
+.titulo-secao { color: var(--cor-400); }
+#atividades h2 { color: var(--cor-500); }
+body {
+    background-image: url("");
+}
