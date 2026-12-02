@@ -61,7 +61,7 @@
     padding: 40px 20px;
   }
   
-  /* Seção de Introdução */
+  /* Seção 1: Introdução */
   #introducao {
     background-color: #ffffff;
     padding: 40px;
@@ -74,7 +74,16 @@
   #introducao h1 {
     font-size: 2.2rem;
     color: #0f172a;
+    margin-bottom: 20px;
+  }
+  
+  .imagem-destaque {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 8px;
     margin-bottom: 25px;
+    display: block;
   }
   
   #introducao h2 {
@@ -89,25 +98,42 @@
     margin-bottom: 10px;
   }
   
-  /* Seção de Serviços (Atividades) */
+  #introducao a {
+    color: #0284c7;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  
+  /* Seção 2: Serviços (Atividades) */
+  #atividades {
+    margin-bottom: 50px;
+  }
+  
   .titulo-secao {
     text-align: center;
     font-size: 1.8rem;
     color: #0f172a;
-    margin-bottom: 30px;
+    margin-bottom: 10px;
+  }
+  
+  .subtitulo-secao {
+    text-align: center;
+    color: #475569;
+    max-width: 700px;
+    margin: 0 auto 35px auto;
   }
   
   .cards {
     display: flex;
-    gap: 25px;
+    gap: 20px;
     justify-content: space-between;
     flex-wrap: wrap;
   }
   
   .card {
     background-color: #ffffff;
-    flex: 1;
-    min-width: 280px;
+    flex: 1 1 calc(50% - 20px);
+    min-width: 260px;
     padding: 30px;
     border-radius: 10px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
@@ -167,6 +193,39 @@
     background-color: #0369a1;
   }
   
+  /* Seção 3: Diferenciais */
+  #diferenciais {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  }
+  
+  #diferenciais p {
+    color: #475569;
+    margin-top: 15px;
+    margin-bottom: 20px;
+  }
+  
+  .lista-beneficios {
+    margin-left: 25px;
+    margin-bottom: 25px;
+    color: #334155;
+  }
+  
+  .lista-beneficios li {
+    margin-bottom: 10px;
+  }
+  
+  blockquote {
+    background-color: #f8fafc;
+    border-left: 4px solid #0284c7;
+    padding: 15px 20px;
+    font-style: italic;
+    color: #334155;
+    border-radius: 0 6px 6px 0;
+  }
+  
   /* Rodapé */
   #contato {
     background-color: #0f172a;
@@ -187,11 +246,25 @@
       gap: 15px;
     }
   
-    #introducao {
+    nav ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+  
+    #introducao, #diferenciais {
       padding: 25px;
     }
   
     #introducao h1 {
       font-size: 1.7rem;
+    }
+  
+    .imagem-destaque {
+      max-height: 220px;
+    }
+  
+    .card {
+      flex: 1 1 100%;
     }
   }
