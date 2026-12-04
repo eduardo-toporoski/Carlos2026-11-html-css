@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato | QA Analisis</title>
+    <link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+
+    <main>
+        <section id="formulario-contato">
+            <h1>Fale com nossos Especialistas</h1>
+            <p>Preencha os dados abaixo para solicitar um diagnóstico gratuito ou uma proposta personalizada de testes
+                para o seu software.</p>
+
+            <form action="https://formsubmit.co/eduardo.toporoski@aluno.senai.br" method="POST" class="form-qa">
+
+                <!-- Configurações extras do FormSubmit -->
+                <input type="hidden" name="_subject" value="Novo contato - Site QA Analisis">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+
+                <div class="campo-grupo">
+                    <label for="nome">Nome completo *</label>
+                    <input type="text" id="nome" name="nome" placeholder="Ex: Maria Silva" required>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="email">E-mail corporativo *</label>
+                    <input type="email" id="email" name="email" placeholder="maria@suaempresa.com.br" required>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="empresa">Empresa / Projeto</label>
+                    <input type="text" id="empresa" name="empresa" placeholder="Nome da sua empresa">
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="servico">Solução de interesse *</label>
+                    <select id="servico" name="servico" required>
+                        <option value="" disabled selected>Selecione uma opção...</option>
+                        <option value="Testes Manuais">Testes Manuais e Exploratórios</option>
+                        <option value="Automação de Testes">Automação de Testes (Web / Mobile / API)</option>
+                        <option value="Testes de Performance">Testes de Performance e Carga</option>
+                        <option value="Testes de Segurança">Testes de Segurança</option>
+                        <option value="Diagnóstico Completo">Diagnóstico Completo de QA</option>
+                    </select>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="mensagem">Detalhes do projeto *</label>
+                    <textarea id="mensagem" name="mensagem" rows="5"
+                        placeholder="Descreva brevemente o sistema, prazos ou desafios atuais..." required></textarea>
+                </div>
+
+                <button type="submit" class="botao botao-enviar">Enviar Solicitação</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+  <script src="assets/js/layout.js"></script>
+
+</body>
+
+</html>

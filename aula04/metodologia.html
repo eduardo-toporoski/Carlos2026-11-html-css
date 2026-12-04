@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodologia e Ferramentas | QA Analisis</title>
+    <link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+
+    <main>
+        <!-- Seção 1: Explicação da Metodologia -->
+        <section id="processo-qa">
+            <h1>Nossa Metodologia de Qualidade (Shift-Left QA)</h1>
+            <p>Na <strong>QA Analisis</strong>, não deixamos os testes apenas para o final do projeto. Aplicamos a
+                abordagem <em>Shift-Left Testing</em>, integrando a validação desde a concepção dos requisitos até a
+                entrega contínua em produção.</p>
+
+            <h2>Ciclo de Trabalho em 4 Etapas</h2>
+            <ol class="lista-etapas">
+                <li>
+                    <strong>Análise de Requisitos e Riscos:</strong> Revisão das histórias de usuário e critérios de
+                    aceite antes mesmo de a primeira linha de código ser escrita.
+                </li>
+                <li>
+                    <strong>Planejamento e Modelagem de Testes:</strong> Definição de cenários positivos, negativos e
+                    casos de borda utilizando técnicas como Partição de Equivalência e Análise de Valor Limite.
+                </li>
+                <li>
+                    <strong>Execução e Automação Contínua:</strong> Execução de testes exploratórios e desenvolvimento
+                    de scripts automatizados integrados às esteiras de CI/CD.
+                </li>
+                <li>
+                    <strong>Métricas e Melhoria Contínua:</strong> Monitoramento de cobertura de testes, taxa de escape
+                    de bugs e tempo médio de resolução (MTTR).
+                </li>
+            </ol>
+        </section>
+
+        <!-- Seção 2: Stack de Ferramentas (Cards) -->
+        <section id="ferramentas">
+            <h2 class="titulo-secao">Stack de Ferramentas</h2>
+            <p class="subtitulo-secao">Trabalhamos com as tecnologias líderes de mercado para garantir rastreabilidade,
+                velocidade e precisão em cada camada da aplicação.</p>
+
+            <div class="cards">
+                <article class="card">
+                    <h3>Automação Web (E2E)</h3>
+                    <p><strong>Cypress & Playwright:</strong> Testes ponta a ponta rápidos, resilientes e com gravação
+                        automática de evidências em vídeo e screenshots.</p>
+                </article>
+
+                <article class="card destaque">
+                    <h3>Testes de API e Contrato</h3>
+                    <p><strong>Postman & RestAssured:</strong> Validação automatizada de endpoints REST/GraphQL, status
+                        HTTP, schemas JSON e regras de autenticação.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Performance e Carga</h3>
+                    <p><strong>K6 & Apache JMeter:</strong> Simulação de milhares de usuários simultâneos para
+                        identificar gargalos de banco de dados e infraestrutura.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Gestão e Rastreabilidade</h3>
+                    <p><strong>Jira, Zephyr & Azure DevOps:</strong> Documentação estruturada de planos de teste,
+                        rastreamento de defeitos e relatórios executivos em tempo real.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Seção 3: Matriz Resumida (Tabela) -->
+        <section id="matriz-comparativa">
+            <h2 class="titulo-secao">Matriz de Aplicação Técnica</h2>
+            <p class="subtitulo-secao">Resumo de como combinamos tipos de teste, ferramentas e momentos de execução em
+                cada projeto.</p>
+
+            <div class="tabela-container">
+                <table class="tabela-qa">
+                    <thead>
+                        <tr>
+                            <th>Camada / Tipo</th>
+                            <th>Ferramenta Principal</th>
+                            <th>Quando Executamos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Interface Web</td>
+                            <td>Playwright / Cypress</td>
+                            <td>A cada Pull Request (CI/CD)</td>
+                        </tr>
+                        <tr>
+                            <td>Serviços e APIs</td>
+                            <td>Postman / Newman</td>
+                            <td>Diariamente e pré-deploy</td>
+                        </tr>
+                        <tr>
+                            <td>Carga e Estresse</td>
+                            <td>Grafana K6</td>
+                            <td>Antes de grandes lançamentos</td>
+                        </tr>
+                        <tr>
+                            <td>Usabilidade e Fluxo</td>
+                            <td>Testes Exploratórios</td>
+                            <td>Durante todas as Sprints</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="assets/js/layout.js"></script>
+
+</body>
+
+</html>

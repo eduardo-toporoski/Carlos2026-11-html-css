@@ -268,3 +268,236 @@
       flex: 1 1 100%;
     }
   }
+
+  /* =========================================
+   Estilos da Página de Contato (contato.html)
+   ========================================= */
+
+#formulario-contato {
+  background-color: #ffffff;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border-top: 5px solid #0284c7;
+}
+
+#formulario-contato h1 {
+  font-size: 2rem;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+#formulario-contato p {
+  color: #475569;
+  margin-bottom: 30px;
+}
+
+.form-qa {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-grupo label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.campo-grupo input,
+.campo-grupo select,
+.campo-grupo textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #1e293b;
+  background-color: #f8fafc;
+  transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.campo-grupo input:focus,
+.campo-grupo select:focus,
+.campo-grupo textarea:focus {
+  outline: none;
+  border-color: #0284c7;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.campo-grupo textarea {
+  resize: vertical;
+}
+
+.botao-enviar {
+  border: none;
+  cursor: pointer;
+  background-color: #0284c7;
+  font-size: 1rem;
+  padding: 14px 20px;
+  margin-top: 10px;
+}
+
+.botao-enviar:hover {
+  background-color: #0369a1;
+}
+
+@media (max-width: 768px) {
+  #formulario-contato {
+    padding: 25px;
+  }
+
+  #formulario-contato h1 {
+    font-size: 1.6rem;
+  }
+}
+
+/* =================================================
+   Estilos da Página de Metodologia (metodologia.html)
+   ================================================= */
+
+#processo-qa,
+#matriz-comparativa {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 50px;
+}
+
+#processo-qa {
+  border-left: 6px solid #0284c7;
+}
+
+#processo-qa h1 {
+  font-size: 2rem;
+  color: #0f172a;
+  margin-bottom: 15px;
+}
+
+#processo-qa h2 {
+  font-size: 1.35rem;
+  color: #0284c7;
+  margin-top: 25px;
+  margin-bottom: 15px;
+}
+
+#processo-qa p {
+  color: #475569;
+}
+
+.lista-etapas {
+  margin-left: 22px;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lista-etapas li::marker {
+  color: #0284c7;
+  font-weight: 700;
+}
+
+/* Tabela de Matriz Técnica */
+.tabela-container {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.tabela-qa {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.tabela-qa thead {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+.tabela-qa th,
+.tabela-qa td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tabela-qa tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.tabela-qa tbody tr:hover {
+  background-color: #f0f9ff;
+}
+
+@media (max-width: 768px) {
+  #processo-qa,
+  #matriz-comparativa {
+    padding: 25px;
+  }
+
+  #processo-qa h1 {
+    font-size: 1.6rem;
+  }
+}
+
+/* ==============================================
+   Estilos da Página de Serviços (servicos.html)
+   ============================================== */
+
+#intro-servicos {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 50px;
+  border-left: 6px solid #0284c7;
+}
+
+#intro-servicos h1 {
+  font-size: 2rem;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+#intro-servicos p {
+  color: #475569;
+  font-size: 1.05rem;
+}
+
+#detalhes-servicos {
+  margin-bottom: 50px;
+}
+
+.lista-card {
+  margin-left: 18px;
+  margin-bottom: 25px;
+  color: #334155;
+  font-size: 0.92rem;
+  flex-grow: 1;
+}
+
+.lista-card li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 768px) {
+  #intro-servicos {
+    padding: 25px;
+  }
+
+  #intro-servicos h1 {
+    font-size: 1.6rem;
+  }
+}
